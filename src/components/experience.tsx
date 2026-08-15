@@ -9,8 +9,8 @@ export function Experience() {
     <Section
       id="experience"
       eyebrow="Experience"
-      title="A track record of shipping."
-      description="Roles where I owned systems end-to-end, not just tickets."
+      title="Building it myself, end to end."
+      description="Independent work and education — real systems owned from idea to deploy."
     >
       <div className="relative">
         <div

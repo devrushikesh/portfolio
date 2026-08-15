@@ -4,18 +4,18 @@
  * it with your real details before going live.
  */
 
-const location = "[City, Country]";
+const location = "Pune, India";
 
 export const profile = {
   name: "Rushikesh Choudhari",
   role: "Software Developer — Full-Stack, DevOps & AI Systems",
-  email: "[YOUR_EMAIL]",
+  email: "rushikeshchoudhari0374@gmail.com",
   location,
   tagline:
-    "I design, build, deploy, and automate entire systems end-to-end — product UI, APIs, infrastructure, and AI-powered features shipped as one coherent whole.",
+    "A 2025 B.Tech (CS) graduate who builds complete systems end-to-end — from polished frontends and APIs down to DevOps pipelines and AI-powered features.",
   bio: [
-    "I'm a software developer who works across the entire stack — from polished frontends and APIs down to containers, CI/CD pipelines, and cloud infrastructure — and, more recently, AI-powered features and agentic workflows built on LLMs.",
-    "What drives me is ownership: taking a problem from a rough idea to a deployed, monitored, automated system that quietly does its job. I've spent the last [X] years shipping production software, automating away repetitive work, and treating infrastructure as code.",
+    "I'm a 2025 B.Tech (Computer Science) graduate who has spent the last few years learning like a professional — building real products end-to-end rather than just following tutorials. The depth I have today comes from deliberate practice across the full stack: frontend, APIs, databases, infrastructure, and AI tooling.",
+    "What drives me is ownership: taking a problem from a rough idea to a deployed, monitored, automated system that quietly does its job. I've built a trading journal web app with authentication, trade tracking, P&L, and emotion logging; a production website for a school; trading automation tooling; and DevOps pipelines — learning to ship clean, maintainable software along the way.",
     "I care about the details that make software feel engineered rather than thrown together: clean interfaces, deliberate architecture, observable systems, and the boring-but-vital work of making deploys safe and fast.",
   ],
   currently: [
@@ -25,7 +25,7 @@ export const profile = {
     { label: "Reply time", value: "Within 24h" },
   ],
   social: {
-    github: "[YOUR_GITHUB_URL]",
+    github: "https://github.com/devrushikesh",
     linkedin: "[YOUR_LINKEDIN_URL]",
     x: "[YOUR_X_URL]",
     resume: "/resume.pdf",
@@ -37,7 +37,6 @@ export const nav = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Notes", href: "#notes" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -180,102 +179,80 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "deployboard",
-    title: "Deployboard — self-hosted release dashboard",
-    category: "Full-Stack + DevOps",
+    id: "trading-journal",
+    title: "Trading Journal — track trades, P&L & psychology",
+    category: "Full-Stack Web App",
     tagline:
-      "A self-hosted dashboard that turns a manual, risky release process into one merge request with runbooks, changelogs, and health checks built in.",
+      "A full-stack trading journal where traders log every trade, see their profit/loss, and capture the emotions and psychology behind each decision — with a calendar view to review their history.",
     featured: true,
-    variant: "pipeline",
+    variant: "webapp",
     problem:
-      "Releases were a weekly all-hands ritual: [X] hours of checklist-following, SSH-ing into servers, and hoping nothing broke. One bad deploy meant a scramble with no rollback plan.",
+      "Traders often lose money because they don't review their decisions. Most tracking happens in spreadsheets — no structure, no emotion logging, no easy way to spot repeat mistakes.",
     approach:
-      "Built the product as three containerized services (web dashboard, API, background worker) with PostgreSQL and Redis. Every service ships via a GitHub Actions pipeline that builds, tests, and rolls out with zero-downtime deploys; the dashboard surfaces pipeline state, runbook steps, and post-deploy health checks.",
+      "Built with Next.js and PostgreSQL. Features include sign-up/sign-in, trade logging with profit/loss tracking, fields to record the emotion and psychological state at the time of each trade, and a calendar UI to browse past trades.",
     outcome:
-      "Releases dropped from [X]h of manual work to a single merged PR. Rollbacks became instant, and release-related incidents fell by [X]%.",
+      "A single place to log, review, and learn from every trade — making it easy to spot emotional patterns and repeating mistakes that manual spreadsheets hide.",
     challenge:
-      "Zero-downtime deploys for the worker service — solved with a draining mechanism that lets in-flight jobs finish before the new container takes over.",
-    tags: [
-      "Next.js",
-      "Node.js",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-      "GitHub Actions",
-      "Nginx",
-    ],
+      "Designing the data model so a single trade could hold both numbers (entry, exit, P&L) and subjective state (emotions, psychology) without getting messy.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Authentication", "Calendar UI", "Charts"],
     live: "[LIVE_DEMO_URL]",
     repo: "[REPO_URL]",
-    caseStudy: "[OPTIONAL_CASE_STUDY_URL]",
   },
   {
-    id: "opsbot",
-    title: "Opsbot — chat-driven ops automation",
+    id: "little-light-school",
+    title: "Little Light English School — school website",
+    category: "Web",
+    tagline:
+      "A live website for Little Light English School — an informative, accessible online presence for the school, deployed to Firebase.",
+    variant: "webapp",
+    problem:
+      "The school had no online presence, making it hard for prospective parents to find information about the school.",
+    approach:
+      "Designed and built the website with clean, accessible UI, then deployed it to Firebase Hosting so it's live and reachable.",
+    outcome:
+      "The school now has a live website at little-little-english-school.web.app, giving it a professional, discoverable presence.",
+    challenge:
+      "Keeping the site lightweight and fast while making it look polished and school-appropriate.",
+    tags: ["Web", "Firebase Hosting", "HTML/CSS", "UI Design"],
+    live: "https://little-little-english-school.web.app/",
+    repo: "[REPO_URL]",
+  },
+  {
+    id: "trading-automation",
+    title: "Trading Automation — scripts & bots",
     category: "Automation",
     tagline:
-      "An ops layer that lets a support team run scheduled, monitored automation jobs straight from chat — no scripts, no spreadsheets.",
+      "Automation tooling around trading — scripts that remove repetitive manual work from market analysis and trade management.",
     variant: "automation",
     problem:
-      "A support team burned [X] hours/week on repetitive data tasks and cross-system updates that were error-prone and had no audit trail.",
+      "Manual, repetitive tasks around trading eat time and introduce errors — watching charts, computing stats, and managing data by hand.",
     approach:
-      "Built a small worker service with a scheduler, webhook listeners, and chat bot interfaces so the team can trigger, schedule, and inspect jobs from Slack/Discord. Every job runs with retries, dry-run mode, audit logs, and failure notifications.",
+      "Built scripts and small automation tools to collect, process, and analyze market data, and to automate routine trading-related tasks.",
     outcome:
-      "Removed ~[X] hours of weekly manual work, and the error rate on those tasks went to zero because the steps became deterministic and repeatable.",
+      "Routine trading workflows now run automatically, freeing up time and removing human error from the repetitive parts.",
     challenge:
-      "Making destructive jobs safe to trigger from chat — every command runs in a sandboxed job with explicit confirmations for anything that mutates production data.",
-    tags: [
-      "Python",
-      "Node.js",
-      "Cron",
-      "Webhooks",
-      "Bot Framework",
-      "PostgreSQL",
-    ],
+      "Handling live market data reliably and making the automation robust enough to run unattended.",
+    tags: ["Python", "Scripting", "Data Analysis", "Automation"],
     live: "[LIVE_DEMO_URL]",
     repo: "[REPO_URL]",
   },
   {
-    id: "sourcebase",
-    title: "Sourcebase — grounded AI knowledge assistant",
-    category: "AI / LLM",
+    id: "devops-projects",
+    title: "DevOps — containers, CI/CD & deployments",
+    category: "DevOps",
     tagline:
-      "An AI assistant that answers questions about a company's docs with citations — RAG, function calling, and evals so it stays honest.",
-    variant: "ai",
+      "Infrastructure and pipeline work — containerized apps, CI/CD, and deployment setups that make shipping safe and repeatable.",
+    variant: "pipeline",
     problem:
-      "Answers lived across [X] documents and tools; finding the right one took minutes of searching, and tribal knowledge went nowhere when people left.",
+      "Deploying by hand is slow and fragile. Projects needed repeatable builds, tests, and releases.",
     approach:
-      "Built a RAG pipeline over the corpus with embeddings and hybrid search, wired to function calling so the assistant can act (look up records, trigger workflows) rather than just chat. Instrumented an eval suite that scores answer quality on every deploy.",
+      "Set up containerized environments, CI/CD pipelines, and automated deployment flows for the projects I've worked on — treating infrastructure as code.",
     outcome:
-      "Users get a correct, cited answer in seconds instead of [X] minutes of searching. The system answers within its knowledge boundary — and says so when it doesn't know.",
+      "Deploys became repeatable and boring: build, test, ship — with the ability to roll back quickly when something goes wrong.",
     challenge:
-      "Keeping the model honest — a citation layer forces every answer to reference source documents, and a regression eval suite blocks deploys that degrade answer quality.",
-    tags: ["LLM APIs", "RAG", "Embeddings", "Function Calling", "Evals"],
+      "Getting pipelines and containers right the first time — small config mistakes cause big failures, so I learned to verify every step.",
+    tags: ["Docker", "CI/CD", "GitHub Actions", "Linux", "Nginx"],
     live: "[LIVE_DEMO_URL]",
-    repo: "[REPO_URL]",
-  },
-  {
-    id: "trailsync",
-    title: "Trailsync — offline-first hiking log",
-    category: "Mobile",
-    tagline:
-      "A React Native app for logging hikes that works fully offline and syncs across devices with no data loss — shipped to both stores.",
-    variant: "mobile",
-    problem:
-      "Trail logging happened on phones in the middle of nowhere — no signal, and the existing tools either lost data or required connectivity.",
-    approach:
-      "Built the app with React Native and Expo using a local-first data model that syncs to the backend when connectivity returns. Automated store builds and staged rollouts through a CI pipeline.",
-    outcome:
-      "Shipped to [App Store] and [Google Play] with a sync architecture that merges edits across [X] devices without losing a single log entry.",
-    challenge:
-      "Conflict-free offline sync — solved with per-record version vectors so concurrent edits merge deterministically instead of clobbering each other.",
-    tags: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Offline Sync",
-      "Push Notifications",
-    ],
-    live: "[STORE_LINK_OR_DEMO]",
     repo: "[REPO_URL]",
   },
 ];
@@ -292,35 +269,25 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     id: "exp-1",
-    role: "[Role — e.g. Senior Software Engineer]",
-    company: "[Company]",
-    period: "[Start year] — Present",
+    role: "Independent Developer",
+    company: "Self-driven & freelance projects",
+    period: "2024 — Present",
     current: true,
     bullets: [
-      "[What did you build? Describe the system and its scope.]",
-      "[Impact: e.g. cut deploy time by X%, reduced incidents, shipped feature.]",
-      "[Leadership: mentoring, architecture decisions, setting up tooling.]",
+      "Building real products end-to-end on my own — full-stack apps, automation tooling, and DevOps setups.",
+      "Shipped a live school website for Little Light English School, deployed on Firebase.",
+      "Developed a full-stack trading journal (Next.js + PostgreSQL) and trading automation scripts, working from requirements to deployment without a team.",
     ],
   },
   {
     id: "exp-2",
-    role: "[Role]",
-    company: "[Company]",
-    period: "[Year] — [Year]",
+    role: "B.Tech — Computer Science",
+    company: "MIT College of Railway Engineering and Research, Barshi",
+    period: "2021 — 2025",
     bullets: [
-      "[What did you build? Describe the system and its scope.]",
-      "[Impact: quantifiable outcome where possible.]",
-      "[Team: size, cross-functional collaboration, ownership.]",
-    ],
-  },
-  {
-    id: "exp-3",
-    role: "[Role]",
-    company: "[Company]",
-    period: "[Year] — [Year]",
-    bullets: [
-      "[What did you build? Describe the system and its scope.]",
-      "[Impact: quantifiable outcome where possible.]",
+      "Graduated with a B.Tech in Computer Science (2025 passout).",
+      "Learned to code deeply on my own — building projects across frontend, backend, DevOps, and AI tooling that go far beyond coursework.",
+      "Took ownership of complete systems: from idea and design through build, deploy, and automation.",
     ],
   },
 ];
@@ -396,5 +363,5 @@ export const siteConfig = {
   title: "Rushikesh Choudhari — Software Developer",
   description:
     "Full-stack developer building and shipping complete systems end-to-end — web, mobile, DevOps, and AI-powered features.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "[https://your-domain.com]",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rushikeshchoudhari.dev",
 };
