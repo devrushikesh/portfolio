@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/lib/data";
 import { Terminal } from "@/components/terminal";
+import { CodeRain } from "@/components/code-rain";
 import { ArrowRightIcon } from "@/components/icons";
 
 const container = {
@@ -24,6 +25,10 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden">
+      <CodeRain
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.35]"
+        density={0.0012}
+      />
       <div className="pointer-events-none absolute inset-0 bg-grid mask-radial-faded" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,var(--accent-glow),transparent_70%)]" />
 
@@ -70,9 +75,10 @@ export function Hero() {
             </a>
             <a
               href={profile.social.resume}
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-elevated px-5 py-2.5 text-sm font-medium text-fg transition-colors duration-200 hover:border-fg-faint"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-elevated px-5 py-2.5 font-mono text-sm text-fg transition-colors duration-200 hover:border-fg-faint"
             >
-              Download Résumé
+              <span className="text-accent" aria-hidden="true">$</span>
+              cat resume.pdf
             </a>
           </motion.div>
 
